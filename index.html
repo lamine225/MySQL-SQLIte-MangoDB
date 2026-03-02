@@ -1,0 +1,563 @@
+<!doctype html>
+
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MySQL, SQLite & MongoDB – Trois visions de la persistance</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HERO -->
+
+    <header class="hero">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+
+      ```
+      <nav class="hero-nav">
+        <span class="site-tag">Analyse Technique</span>
+        <div class="nav-labels">
+          <a href="#philosophies">I. Philosophies</a>
+          <a href="#implications">II. Implications</a>
+          <a href="#territoires">III. Territoires</a>
+          <a href="#conclusion">Conclusion</a>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          Persistance de données à l'ère du numérique
+        </div>
+        <h1>MySQL, SQLite<br />et <em>MongoDB</em> —<br />Trois visions</h1>
+        <p class="hero-subtitle">
+          Comment expliquer que trois systèmes de gestion de données aussi
+          différents coexistent et prospèrent dans l'écosystème technologique
+          contemporain ?
+        </p>
+        <div class="hero-badges">
+          <span class="badge badge-mysql"
+            ><span class="badge-dot"></span>MySQL 1995</span
+          >
+          <span class="badge badge-sqlite"
+            ><span class="badge-dot"></span>SQLite 1995</span
+          >
+          <span class="badge badge-mongo"
+            ><span class="badge-dot"></span>MongoDB 2009</span
+          >
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <div class="hero-meta">
+          Architecture · Bases de données · Analyse comparative<br />
+          Relationnel · Embarqué · Documentaire
+        </div>
+        <div class="scroll-hint">
+          Défiler <span class="scroll-arrow">↓</span>
+        </div>
+      </div>
+      ```
+    </header>
+
+    <!-- INTRO -->
+
+    <main>
+      <div class="intro">
+        <div class="intro-label">Introduction</div>
+        <div class="intro-text">
+          <p class="lead">
+            L'histoire des bases de données est celle d'une quête permanente
+            d'équilibre entre des exigences fondamentalement contradictoires :
+            la cohérence et la performance, la structure et la flexibilité, la
+            centralisation et la distribution.
+          </p>
+          <p>
+            Depuis les premiers systèmes de gestion de fichiers jusqu'aux
+            architectures cloud-native contemporaines, cette évolution reflète
+            les mutations profondes des besoins applicatifs. Au cœur de cette
+            histoire se trouvent trois systèmes emblématiques qui incarnent
+            trois réponses radicalement différentes à la question fondamentale
+            de la persistance des données.
+          </p>
+          <p>
+            Cette diversité soulève une interrogation fondamentale : comment
+            expliquer que trois systèmes aussi différents coexistent et
+            prospèrent ? La réponse réside dans la complémentarité de leurs
+            architectures respectives, chacune répondant à des contraintes
+            spécifiques.
+          </p>
+        </div>
+      </div>
+
+      ```
+      <!-- SECTION I -->
+      <section id="philosophies">
+        <div class="section-header">
+          <span class="section-number">I.</span>
+          <h2>
+            Trois philosophies de la persistance : du relationnel rigide au
+            documentaire flexible
+          </h2>
+        </div>
+
+        <!-- DB Cards -->
+        <div class="db-cards">
+          <div class="db-card mysql">
+            <div class="db-card-year">// 1995 — Relationnel</div>
+            <div class="db-card-name">MySQL</div>
+            <div class="db-card-tagline">
+              La maturité du modèle relationnel classique, adapté aux
+              architectures client-serveur traditionnelles. Robustesse
+              transactionnelle et intégrité référentielle.
+            </div>
+            <div class="db-card-tags">
+              <span class="tag">InnoDB</span>
+              <span class="tag">MVCC</span>
+              <span class="tag">ACID</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+          <div class="db-card sqlite">
+            <div class="db-card-year">// 1995 — Embarqué</div>
+            <div class="db-card-name">SQLite</div>
+            <div class="db-card-tagline">
+              Une bibliothèque embarquée, sans serveur, conçue pour l'ubiquité
+              et la simplicité. Un milliard de déploiements silencieux.
+            </div>
+            <div class="db-card-tags">
+              <span class="tag">Sans serveur</span>
+              <span class="tag">VDBE</span>
+              <span class="tag">WAL</span>
+              <span class="tag">Domaine public</span>
+            </div>
+          </div>
+          <div class="db-card mongo">
+            <div class="db-card-year">// 2009 — Documentaire</div>
+            <div class="db-card-name">MongoDB</div>
+            <div class="db-card-tagline">
+              La rupture épistémologique NoSQL. Un modèle documentaire pensé
+              pour le cloud et la scalabilité horizontale dès l'origine.
+            </div>
+            <div class="db-card-tags">
+              <span class="tag">NoSQL</span>
+              <span class="tag">BSON</span>
+              <span class="tag">Sharding</span>
+              <span class="tag">WiredTiger</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- A -->
+        <div class="subsection">
+          <div class="subsection-label">
+            <div class="subsection-letter">A</div>
+            <h3>MySQL : l'héritage relationnel et la quête de robustesse</h3>
+          </div>
+          <div class="subsection-body">
+            <p>
+              MySQL s'inscrit dans la lignée des systèmes relationnels nés des
+              travaux d'Edgar F. Codd chez IBM dans les années 1970. Sa
+              philosophie repose sur un principe fondamental : la séparation
+              stricte entre la structure logique des données et leur stockage
+              physique.
+            </p>
+            <div class="pullquote mysql">
+              Le moteur InnoDB incarne cette quête de robustesse
+              transactionnelle. Son implémentation du MVCC révèle une conception
+              sophistiquée où chaque transaction opère sur une snapshot
+              cohérente des données, sans bloquer les lectures concurrentes.
+            </div>
+            <p>
+              L'index cluster, autre particularité d'InnoDB souvent méconnue,
+              illustre la profondeur des optimisations internes : les données
+              sont physiquement organisées autour de la clé primaire,
+              transformant toute recherche par identifiant en une opération
+              extrêmement rapide.
+            </p>
+            <div class="highlight-box mysql">
+              <h4>Adoption remarquable</h4>
+              <p>
+                Ce mécanisme de MVCC permet à MySQL de maintenir des
+                performances élevées même sous des charges d'écriture intenses,
+                comme en témoigne son adoption par des géants tels que Facebook
+                ou Netflix.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- B -->
+        <div class="subsection">
+          <div class="subsection-label">
+            <div class="subsection-letter">B</div>
+            <h3>SQLite : la simplicité comme philosophie de conception</h3>
+          </div>
+          <div class="subsection-body">
+            <p>
+              À l'opposé de l'architecture client-serveur de MySQL, SQLite
+              incarne une philosophie radicalement différente : celle de la
+              bibliothèque embarquée. Son créateur, D. Richard Hipp, a fait le
+              choix délibéré de la simplicité et de la fiabilité plutôt que de
+              la fonctionnalité exhaustive.
+            </p>
+            <p>
+              L'architecture en machine virtuelle (VDBE) constitue le cœur de
+              cette conception. Chaque requête SQL est compilée en bytecode,
+              puis exécutée par une machine virtuelle légère. Ce design offre la
+              portabilité absolue : le même code fonctionne sur Linux, Windows,
+              iOS ou Android.
+            </p>
+            <div class="pullquote sqlite">
+              Le choix du domaine public révèle une ambition plus profonde :
+              SQLite ne vise pas seulement la liberté logicielle, mais l'absence
+              totale de contraintes légales pour son adoption massive.
+            </div>
+            <div class="highlight-box sqlite">
+              <h4>Ubiquité remarquable</h4>
+              <p>
+                SQLite est aujourd'hui présent dans chaque smartphone, chaque
+                navigateur web, et probablement dans des milliards d'appareils.
+                La contrepartie est un modèle de concurrence limité : un seul
+                écrivain à la fois.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- C -->
+        <div class="subsection">
+          <div class="subsection-label">
+            <div class="subsection-letter">C</div>
+            <h3>MongoDB : la rupture documentaire et l'émergence du NoSQL</h3>
+          </div>
+          <div class="subsection-body">
+            <p>
+              MongoDB représente une rupture épistémologique fondamentale avec
+              les cinquante années de prédominance du modèle relationnel. Né en
+              2009 chez DoubleClick, confronté aux limites des bases
+              relationnelles pour stocker des données publicitaires massives et
+              hétérogènes, MongoDB propose un modèle documentaire où chaque
+              enregistrement est un objet JSON/BSON autonome.
+            </p>
+            <p>
+              Cette approche repose sur une observation simple : dans la plupart
+              des applications modernes, les données sont naturellement
+              représentées sous forme d'objets imbriqués. Un utilisateur possède
+              des adresses, des préférences, un historique d'achats — autant
+              d'informations que le modèle relationnel contraint de répartir
+              dans des tables multiples reliées par des jointures coûteuses.
+            </p>
+            <div class="pullquote mongo">
+              Le champ _id illustre parfaitement cette philosophie. L'ObjectId
+              encode un timestamp, un identifiant de machine et un compteur —
+              permettant aux clients de générer des identifiants uniques sans
+              consulter le serveur.
+            </div>
+            <p>
+              Cette conception, essentielle pour la scalabilité horizontale,
+              témoigne d'une vision où la distribution est pensée dès l'origine,
+              et non ajoutée comme une couche ultérieure.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION II -->
+      <section id="implications">
+        <div class="section-header">
+          <span class="section-number">II.</span>
+          <h2>Les implications techniques : au-delà des apparences</h2>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="comparison-wrapper">
+          <table class="comparison">
+            <thead>
+              <tr>
+                <th>Critère</th>
+                <th>MySQL</th>
+                <th>SQLite</th>
+                <th>MongoDB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Concurrence</td>
+                <td>MVCC + verrou ligne</td>
+                <td>Fichier entier (WAL)</td>
+                <td>Document-level (optimiste)</td>
+              </tr>
+              <tr>
+                <td>ACID</td>
+                <td>Complet</td>
+                <td>Complet (périmètre réduit)</td>
+                <td>Atomique par document</td>
+              </tr>
+              <tr>
+                <td>Scalabilité</td>
+                <td>Verticale + réplication</td>
+                <td>Instance unique (ubiquité)</td>
+                <td>Horizontale native (sharding)</td>
+              </tr>
+              <tr>
+                <td>Schéma</td>
+                <td>Strict (DDL)</td>
+                <td>Flexible (manifest typing)</td>
+                <td>Schema-less</td>
+              </tr>
+              <tr>
+                <td>Transactions multi-entités</td>
+                <td>Natives et optimisées</td>
+                <td>Support complet</td>
+                <td>Coûteuses (v4.0+)</td>
+              </tr>
+              <tr>
+                <td>Déploiement</td>
+                <td>Serveur dédié</td>
+                <td>Bibliothèque embarquée</td>
+                <td>Cluster / Cloud</td>
+              </tr>
+              <tr>
+                <td>Moteur de stockage</td>
+                <td>InnoDB (interchangeable)</td>
+                <td>Fichier unique .db</td>
+                <td>WiredTiger</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- A -->
+        <div class="subsection">
+          <div class="subsection-label">
+            <div class="subsection-letter">A</div>
+            <h3>
+              La gestion de la concurrence : trois approches irréconciliables
+            </h3>
+          </div>
+          <div class="subsection-body">
+            <p>
+              MySQL, avec InnoDB, a développé une approche sophistiquée du
+              verrouillage au niveau ligne associée au MVCC. Cette combinaison
+              permet des niveaux de concurrence extrêmement élevés, mais au prix
+              d'une complexité interne considérable : threads de nettoyage,
+              threads de vidage, et un optimiseur de requêtes qui doit
+              constamment arbitrer entre différentes stratégies d'accès.
+            </p>
+            <p>
+              SQLite assume pleinement ses limites. Le verrouillage au niveau du
+              fichier entier, même atténué par le mode WAL, reste un goulot
+              d'étranglement pour les applications fortement concurrentes. Mais
+              cette limitation est acceptée car SQLite n'est pas conçu pour ces
+              scénarios.
+            </p>
+            <p>
+              MongoDB propose une troisième voie avec WiredTiger. L'algorithme
+              du "power of two choices" pour l'équilibrage des charges illustre
+              l'approche pragmatique de MongoDB : plutôt qu'une solution
+              théoriquement optimale mais coûteuse, on choisit une solution
+              simple qui fonctionne remarquablement bien en pratique.
+            </p>
+          </div>
+        </div>
+
+        <!-- B -->
+        <div class="subsection">
+          <div class="subsection-label">
+            <div class="subsection-letter">B</div>
+            <h3>La cohérence et l'intégrité : différents contrats</h3>
+          </div>
+          <div class="subsection-body">
+            <p>
+              Le contrat de cohérence proposé par chaque système diffère
+              fondamentalement. MySQL offre une conformité ACID complète, avec
+              des transactions qui respectent la sérialisabilité lorsque c'est
+              nécessaire.
+            </p>
+            <div class="highlight-box sqlite">
+              <h4>Le "manifest typing" de SQLite</h4>
+              <p>
+                La grande découverte pour beaucoup d'utilisateurs est le
+                "manifest typing" : par défaut, SQLite n'impose pas de
+                validation stricte des types. On peut insérer une chaîne dans
+                une colonne INTEGER. L'introduction récente des STRICT tables
+                montre néanmoins que SQLite évolue.
+              </p>
+            </div>
+            <p>
+              MongoDB garantit l'atomicité au niveau document. Les transactions
+              multi-documents, introduites en version 4.0, restent plus
+              coûteuses. Cette limitation découle directement du modèle
+              documentaire : si vos données sont correctement modélisées, vous
+              n'avez pas besoin de transactions entre plusieurs documents.
+            </p>
+          </div>
+        </div>
+
+        <!-- C -->
+        <div class="subsection">
+          <div class="subsection-label">
+            <div class="subsection-letter">C</div>
+            <h3>La scalabilité : visions verticale et horizontale</h3>
+          </div>
+          <div class="subsection-body">
+            <p>
+              MySQL a historiquement privilégié la scalabilité verticale : plus
+              de CPU, plus de RAM, des disques plus rapides. La réplication vise
+              davantage la tolérance aux pannes et la séparation
+              lecture/écriture que la scalabilité horizontale pure.
+            </p>
+            <div class="pullquote sqlite">
+              SQLite ne scale pas, et c'est assumé. Mais cette limitation est
+              compensée par l'ubiquité : un trillion de déploiements, chacun
+              isolé. SQLite scale par la multiplicité des instances.
+            </div>
+            <p>
+              MongoDB a été conçu dès l'origine pour la scalabilité horizontale.
+              Le sharding automatique, la distribution des données en chunks,
+              l'équilibrage continu entre les nœuds — toutes ces fonctionnalités
+              sont intégrées au cœur du système. La licence SSPL découle
+              d'ailleurs de cette orientation cloud : MongoDB cherche à protéger
+              son modèle économique.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION III -->
+      <section id="territoires">
+        <div class="section-header">
+          <span class="section-number">III.</span>
+          <h2>Territoires et complémentarités</h2>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-label">
+            <div class="subsection-letter">A</div>
+            <h3>MySQL : le socle des applications critiques</h3>
+          </div>
+          <div class="subsection-body">
+            <p>
+              Le territoire naturel de MySQL est celui des applications
+              nécessitant une fiabilité transactionnelle éprouvée et des
+              requêtes complexes. Les systèmes bancaires, les ERP, les
+              plateformes e-commerce matures — tous ces domaines où la cohérence
+              des données prime sur la flexibilité — trouvent en MySQL un allié
+              de confiance.
+            </p>
+            <div class="highlight-box mysql">
+              <h4>Évolution continue</h4>
+              <p>
+                Les optimisations internes d'InnoDB, comme le data dictionary
+                unifié depuis MySQL 8.0, témoignent d'une recherche constante
+                d'amélioration sans rupture. MySQL évolue en préservant la
+                compatibilité et la prévisibilité qui font sa force.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-label">
+            <div class="subsection-letter">B</div>
+            <h3>SQLite : l'ubiquité silencieuse</h3>
+          </div>
+          <div class="subsection-body">
+            <p>
+              SQLite règne sans partage sur les territoires où aucun autre
+              système ne peut pénétrer : les applications mobiles, les
+              navigateurs web, les systèmes embarqués, l'Internet des Objets. Sa
+              capacité à fonctionner sans serveur, sans configuration, sans
+              maintenance, dans des environnements aux ressources limitées, est
+              sans équivalent.
+            </p>
+            <p>
+              Le mode WAL, qui permet des lectures concurrentes sans blocage, a
+              considérablement élargi son domaine d'application. Les
+              applications desktop modernes peuvent désormais maintenir des
+              interfaces réactives tout en effectuant des opérations d'écriture
+              en arrière-plan.
+            </p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-label">
+            <div class="subsection-letter">C</div>
+            <h3>MongoDB : la flexibilité au service de l'agilité</h3>
+          </div>
+          <div class="subsection-body">
+            <p>
+              MongoDB excelle dans les environnements où l'agilité prime sur la
+              rigueur schématique. Les startups en phase de croissance rapide,
+              les applications dont le modèle de données évolue constamment, les
+              systèmes nécessitant une mise sur le marché accélérée.
+            </p>
+            <div class="highlight-box mongo">
+              <h4>Pipeline d'agrégation</h4>
+              <p>
+                L'une des fonctionnalités les plus puissantes et pourtant les
+                moins connues de MongoDB : des transformations de données d'une
+                sophistication rare, directement dans la base. Combiné à la
+                scalabilité horizontale native, c'est un choix pertinent pour
+                les volumes massifs de données semi-structurées.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONCLUSION -->
+      <div class="conclusion" id="conclusion">
+        <div class="conclusion-label">Conclusion</div>
+        <div class="conclusion-text">
+          <p>
+            MySQL, SQLite et MongoDB ne sont pas en compétition pour le même
+            territoire ; ils représentent trois réponses différentes à trois
+            problèmes différents. MySQL incarne la maturité du modèle
+            relationnel, avec sa quête de robustesse et de prévisibilité. SQLite
+            illustre la puissance de la simplicité et de l'ubiquité. MongoDB
+            symbolise la rupture nécessaire pour répondre aux défis du cloud et
+            de l'agilité moderne.
+          </p>
+          <p>
+            Le choix entre ces systèmes ne devrait pas reposer sur des
+            considérations idéologiques — SQL vs NoSQL, open source vs licence
+            propriétaire — mais sur une analyse lucide des contraintes
+            spécifiques de chaque projet. Où s'exécutera l'application ? Quelle
+            est la forme naturelle des données ? Quelles sont les exigences de
+            scalabilité ?
+          </p>
+          <p>
+            L'évolution récente de ces trois systèmes montre d'ailleurs une
+            convergence intéressante. MySQL intègre progressivement des
+            fonctionnalités NoSQL. MongoDB améliore son support transactionnel.
+            SQLite offre désormais des tables strictes. Cette hybridation
+            suggère que l'avenir n'appartient pas à un modèle unique, mais à une
+            diversité d'outils.
+          </p>
+          <div class="conclusion-callout">
+            « La vraie compétence n'est pas de défendre son système préféré
+            contre les autres, mais de comprendre suffisamment chacun d'eux pour
+            savoir quand les utiliser, et surtout, quand ne pas les utiliser. »
+          </div>
+        </div>
+      </div>
+      ```
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-left">MySQL · SQLite · MongoDB</div>
+        <div class="footer-right">
+          Analyse comparative · Architectures de persistance
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
